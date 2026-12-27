@@ -3,4 +3,8 @@
 Laman pendaftaran rasmi Ijtimak Tarbawi 11.0 — Dewan Pemuda PAS Malaysia.
 22 & 23 Januari 2027 · Maahad Tahfiz Al Istiqamah (MTIS), Temerloh, Pahang · Yuran RM15.
 
-Laman statik (HTML/CSS/JS), dideploy ke Netlify dari repo ini. Borang & bayaran melalui embed Pertubuhan Wadah Ilmu (berisalam.net).
+- `index.html` — landing page dan borang pendaftaran (QR DuitNow / akaun bank, muat naik resit)
+- `semak.html` — semakan nombor IC di kaunter dan serahan merchandise (PIN urusetia)
+- `kaunter.html` — poster A4 QR kaunter untuk dicetak
+- `config.js` — URL Web App Apps Script
+- `apps-script/` — salinan backend. ID Sheet dan folder Drive diisi dalam Apps Script sahaja, jangan commit ke repo ini.

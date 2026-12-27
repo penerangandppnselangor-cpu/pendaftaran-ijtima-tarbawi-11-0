@@ -172,7 +172,6 @@ section{padding:96px 0}
 .harga b{font-size:30px;font-weight:900}
 .harga small{font-size:13px;color:var(--kelabu)}
 .isi-borang{padding:24px 20px 28px;min-height:420px}
-#idse-form{min-height:380px}
 .selamat{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--kelabu);padding:0 28px 22px}
 .nota-borang{text-align:center;margin-top:18px;font-size:13.5px;color:rgba(255,255,255,.8)}
 .nota-borang a{color:var(--lime-terang);font-weight:700}
@@ -254,6 +253,7 @@ footer{background:var(--hijau-gelap);color:rgba(255,255,255,.85);padding:56px 0 
   .kotak-borang-kepala{padding:18px}
 }
 </style>
+<link rel="stylesheet" href="borang.css">
 </head>
 <body>
 
@@ -359,7 +359,7 @@ footer{background:var(--hijau-gelap);color:rgba(255,255,255,.85);padding:56px 0 
         <div class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10.5h19M7 15h3"/></svg></div>
         <small>Yuran</small>
         <h3>RM15 seorang</h3>
-        <p>Bayar terus dalam talian</p>
+        <p>Bayar melalui QR atau akaun bank</p>
       </div>
     </div>
 
@@ -422,12 +422,12 @@ footer{background:var(--hijau-gelap);color:rgba(255,255,255,.85);padding:56px 0 
     <div class="kepala muncul">
       <span class="kening">Pendaftaran Dibuka</span>
       <h2 style="margin-top:12px">Daftar &amp; Bayar Dalam Satu Langkah</h2>
-      <p>Isi maklumat peserta dan jelaskan yuran RM15 secara dalam talian. Pengesahan akan dihantar sebaik sahaja bayaran berjaya.</p>
+      <p>Isi maklumat peserta, bayar yuran RM15 melalui QR atau akaun bank, kemudian muat naik resit. Nombor pendaftaran diberi sebaik sahaja borang dihantar.</p>
     </div>
     <div class="langkah">
       <div class="lk"><b>1</b><span>Isi maklumat peserta</span></div>
-      <div class="lk"><b>2</b><span>Bayar RM15 secara dalam talian</span></div>
-      <div class="lk"><b>3</b><span>Terima pengesahan pendaftaran</span></div>
+      <div class="lk"><b>2</b><span>Bayar RM15 &amp; muat naik resit</span></div>
+      <div class="lk"><b>3</b><span>Terima nombor pendaftaran &amp; resit</span></div>
     </div>
 
     <div class="kotak-borang">
@@ -436,15 +436,49 @@ footer{background:var(--hijau-gelap);color:rgba(255,255,255,.85);padding:56px 0 
         <div class="harga"><b>RM15</b><small>/ peserta</small></div>
       </div>
       <div class="isi-borang">
-        <div id="idse-form" data-url="https://wadahilmu.berisalam.net/embed/form/pendaftaran-ijtima-tarbawi-11-0"></div>
-        <script src="https://wadahilmu.berisalam.net/js/idse-encrypted-embed.js"></script>
+        <form class="bg" id="borang" novalidate>
+          <h4>Maklumat peserta</h4>
+          <div class="medan"><label for="f-nama">Nama penuh</label><input id="f-nama" name="nama" autocomplete="name" maxlength="100" aria-describedby="r-nama" required><span class="ralat" id="r-nama" role="alert"></span></div>
+          <div class="dua">
+            <div class="medan"><label for="f-ic">Nombor IC</label><input id="f-ic" name="ic" inputmode="numeric" maxlength="14" autocomplete="off" aria-describedby="r-ic" required><small>12 digit, tanpa sengkang</small><span class="ralat" id="r-ic" role="alert"></span></div>
+            <div class="medan"><label for="f-telefon">Nombor telefon</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel" maxlength="16" aria-describedby="r-telefon" required><span class="ralat" id="r-telefon" role="alert"></span></div>
+          </div>
+          <div class="dua">
+            <div class="medan"><label for="f-emel">Alamat emel</label><input id="f-emel" name="emel" type="email" autocomplete="email" maxlength="120" aria-describedby="r-emel" required><span class="ralat" id="r-emel" role="alert"></span></div>
+            <div class="medan"><label for="f-kategori">Kategori</label><select id="f-kategori" name="kategori" aria-describedby="r-kategori" required><option value="">Pilih kategori</option><option>Remaja</option><option>Mahasiswa</option><option>Pemuda</option><option>Muslimat</option><option>Dewan Ulama</option><option>Dewan Himpunan Penyokong PAS</option><option>PAS Kawasan</option><option>Pimpinan Negeri</option><option>Pimpinan Pusat</option></select><span class="ralat" id="r-kategori" role="alert"></span></div>
+          </div>
+          <h4>Bayar yuran RM15</h4>
+          <div class="bayar">
+            <div><img src="images/qr-duitnow-wadah-ilmu.png" width="607" height="700" alt="Kod QR DuitNow Pertubuhan Wadah Ilmu"><a class="pautan-qr" href="images/qr-duitnow-wadah-ilmu.png" download="QR-Bayaran-IT11.png">Simpan gambar QR</a></div>
+            <dl class="akaun">
+              <div><dt>Nombor akaun Maybank</dt><dd class="besar-no">562405682408</dd><button type="button" class="salin" id="salin">Salin nombor akaun</button></div>
+              <div><dt>Nama akaun</dt><dd>Pertubuhan Wadah Ilmu</dd></div>
+              <div><dt>Rujukan bayaran</dt><dd>IT11</dd></div>
+              <div><dt>Jumlah</dt><dd>RM15.00 seorang</dd></div>
+            </dl>
+          </div>
+          <div class="medan"><label for="f-resit">Resit bayaran</label><div class="fail"><b id="namaFail">Pilih gambar atau PDF resit</b><small>JPG, PNG atau PDF, maksimum 4MB</small><input type="file" id="f-resit" name="resit" accept="image/jpeg,image/png,application/pdf" aria-describedby="r-resit"></div><span class="ralat" id="r-resit" role="alert"></span></div>
+          <label class="setuju"><input type="checkbox" name="setuju"><span>Saya mengesahkan maklumat ini benar dan bersetuju maklumat saya digunakan oleh urusetia untuk urusan pendaftaran Ijtimak Tarbawi 11.0 sahaja.</span></label>
+          <div class="perangkap" aria-hidden="true"><input name="laman" tabindex="-1" autocomplete="off"></div>
+          <p class="ralat-am" id="ralatAm" role="alert"></p>
+          <button class="btn btn-lime hantar" id="hantar" disabled>Hantar Pendaftaran</button>
+        </form>
+        <div class="siap" id="siap" tabindex="-1" hidden>
+          <h4>Pendaftaran diterima</h4>
+          <div class="no-besar" id="noDaftar"></div>
+          <b id="namaDaftar"></b>
+          <a class="btn btn-hijau" id="muatTurun">Muat turun resit</a>
+          <p id="tiadaPdf" hidden>Resit PDF belum dapat dijana. Pendaftaran anda tetap selamat, simpan nombor di atas.</p>
+          <p>Urusetia akan menyemak resit bank anda. Pada hari program, imbas QR di kaunter dan masukkan nombor IC.</p>
+          <a class="pautan-qr" href="semak.html">Semak status pendaftaran</a>
+        </div>
       </div>
       <div class="selamat">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#17704f" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        Bayaran diproses dengan selamat melalui sistem Pertubuhan Wadah Ilmu.
+        Bayaran terus ke akaun Pertubuhan Wadah Ilmu. Resit disemak oleh urusetia.
       </div>
     </div>
-    <p class="nota-borang">Borang tidak dipaparkan? <a href="https://wadahilmu.berisalam.net/embed/form/pendaftaran-ijtima-tarbawi-11-0" target="_blank" rel="noopener">Buka borang dalam tab baharu</a></p>
+    <p class="nota-borang">Sudah mendaftar? <a href="semak.html">Semak status pendaftaran</a></p>
   </div>
 </section>
 
@@ -556,5 +590,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove(
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('nampak');io.unobserve(en.target)}}),{threshold:.12});
 document.querySelectorAll('.muncul').forEach(el=>io.observe(el));
 </script>
+<script src="config.js"></script>
+<script src="borang.js"></script>
 </body>
 </html>

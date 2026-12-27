@@ -1,0 +1,34 @@
+.bg{padding:8px 12px;display:grid;gap:18px}
+.bg[hidden],.siap[hidden],.bg [hidden],.siap [hidden],.semak [hidden]{display:none!important}
+.bg h4{font-size:17px;font-weight:800;color:var(--hijau-gelap);line-height:1.3}
+.medan{display:grid;gap:6px;align-content:start}
+.medan label{font-size:14px;font-weight:600;color:var(--hijau-gelap)}
+.medan input,.medan select{width:100%;font:inherit;font-size:16px;color:var(--dakwat);background:#fff;border:1.5px solid #b9d2c6;border-radius:12px;padding:12px 14px;min-height:50px}
+.medan input:focus-visible,.medan select:focus-visible,.fail:focus-within,.bg button:focus-visible,.semak button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.medan small{font-size:13px;color:var(--kelabu)}
+.medan .ralat,.ralat-am{font-size:14px;font-weight:600;color:#a3271b}
+.medan .ralat:empty,.ralat-am:empty{display:none}
+.salah input,.salah select,.salah .fail{border-color:#a3271b}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bayar{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;background:var(--pudina);border-radius:16px;padding:20px}
+.bayar img{width:100%;height:auto;max-width:260px;margin-inline:auto;border-radius:12px;background:#fff}
+.akaun{display:grid;gap:14px}
+.akaun dt{font-size:13px;color:var(--kelabu)}
+.akaun dd{font-weight:700;color:var(--hijau-gelap);font-size:16px}
+.akaun .besar-no{font-size:24px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.salin{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--hijau);color:var(--hijau);background:#fff;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;margin-top:6px}
+.pautan-qr{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--zamrud);padding:12px 0 2px}
+.fail{position:relative;border:2px dashed #8fb8a5;border-radius:14px;padding:20px;text-align:center;background:#fff}
+.fail input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0}
+.fail b{display:block;color:var(--hijau);font-size:15px;overflow-wrap:anywhere}
+.fail.ada{border-style:solid;border-color:var(--zamrud);background:var(--pudina)}
+.setuju{display:flex;gap:12px;align-items:flex-start;font-size:14px;cursor:pointer}
+.setuju input{flex:0 0 22px;height:22px;margin-top:1px;accent-color:var(--zamrud)}
+.perangkap{position:absolute;left:-9999px}
+.hantar{width:100%;justify-content:center;min-height:54px;font-size:16px}
+.hantar:disabled{background:#cfdad4;color:#4a5b53;box-shadow:none;cursor:not-allowed;transform:none}
+.siap{text-align:center;display:grid;gap:16px;justify-items:center;padding:20px 12px}
+.siap h4{font-size:22px;font-weight:800;color:var(--hijau-gelap)}
+.no-besar{font-size:clamp(38px,10vw,56px);font-weight:900;color:var(--hijau);line-height:1.1;letter-spacing:-.01em}
+.siap p{max-width:46ch;color:var(--kelabu)}
+@media (max-width:640px){.dua,.bayar{grid-template-columns:1fr}.bg{padding:4px 8px}.bayar{padding:16px}}

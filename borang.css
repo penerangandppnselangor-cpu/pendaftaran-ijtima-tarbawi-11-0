@@ -32,3 +32,4 @@
 .no-besar{font-size:clamp(38px,10vw,56px);font-weight:900;color:var(--hijau);line-height:1.1;letter-spacing:-.01em}
 .siap p{max-width:46ch;color:var(--kelabu)}
 @media (max-width:640px){.dua,.bayar{grid-template-columns:1fr}.bg{padding:4px 8px}.bayar{padding:16px}}
+#siap:focus,#hasil:focus{outline:none}

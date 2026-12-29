@@ -33,3 +33,17 @@
 .siap p{max-width:46ch;color:var(--kelabu)}
 @media (max-width:640px){.dua,.bayar{grid-template-columns:1fr}.bg{padding:4px 8px}.bayar{padding:16px}}
 #siap:focus,#hasil:focus{outline:none}
+.lk-no{display:inline-block;background:var(--hijau);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:4px 10px;margin-right:6px;vertical-align:2px}
+#senarai{display:grid;gap:18px}
+.orang{position:relative;border:1.5px solid #cfe3d9;border-radius:16px;padding:18px;display:grid;gap:16px;min-width:0}
+.orang legend{font-weight:800;color:var(--zamrud);padding:0 8px;font-size:15px}
+.orang .buang{justify-self:end;font:inherit;font-size:14px;font-weight:700;color:#a3271b;background:none;border:0;min-height:44px;padding:0 6px;margin:-12px 0 -14px;cursor:pointer;text-decoration:underline}
+.tambah{font:inherit;font-weight:700;font-size:15px;color:var(--hijau);background:var(--pudina);border:2px dashed var(--zamrud);border-radius:14px;min-height:54px;padding:10px 16px;cursor:pointer}
+.tambah:disabled{opacity:.6;cursor:not-allowed}
+.jumlah{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--hijau);color:#fff;border-radius:14px;padding:16px 20px;font-size:15px}
+.jumlah .rm{font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.keputusan{list-style:none;display:grid;gap:12px;width:100%;max-width:520px}
+.keputusan li{background:var(--pudina);border-radius:14px;padding:16px;font-weight:600;overflow-wrap:anywhere}
+.keputusan b{display:block;font-size:34px;font-weight:900;color:var(--hijau);line-height:1.15}
+.keputusan.satu b{font-size:clamp(38px,10vw,56px)}
+@media (max-width:640px){.orang{padding:14px}}

@@ -253,7 +253,7 @@ footer{background:var(--hijau-gelap);color:rgba(255,255,255,.85);padding:56px 0 
   .kotak-borang-kepala{padding:18px}
 }
 </style>
-<link rel="stylesheet" href="borang.css">
+<link rel="stylesheet" href="borang.css?v=3">
 </head>
 <body>
 
@@ -437,39 +437,38 @@ footer{background:var(--hijau-gelap);color:rgba(255,255,255,.85);padding:56px 0 
       </div>
       <div class="isi-borang">
         <form class="bg" id="borang" novalidate>
-          <h4>Maklumat peserta</h4>
-          <div class="medan"><label for="f-nama">Nama penuh</label><input id="f-nama" name="nama" autocomplete="name" maxlength="100" aria-describedby="r-nama" required><span class="ralat" id="r-nama" role="alert"></span></div>
-          <div class="dua">
-            <div class="medan"><label for="f-ic">Nombor IC</label><input id="f-ic" name="ic" inputmode="numeric" maxlength="14" autocomplete="off" aria-describedby="r-ic" required><small>12 digit, tanpa sengkang</small><span class="ralat" id="r-ic" role="alert"></span></div>
-            <div class="medan"><label for="f-telefon">Nombor telefon</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel" maxlength="16" aria-describedby="r-telefon" required><span class="ralat" id="r-telefon" role="alert"></span></div>
-          </div>
-          <div class="dua">
-            <div class="medan"><label for="f-emel">Alamat emel</label><input id="f-emel" name="emel" type="email" autocomplete="email" maxlength="120" aria-describedby="r-emel" required><span class="ralat" id="r-emel" role="alert"></span></div>
-            <div class="medan"><label for="f-kategori">Kategori</label><select id="f-kategori" name="kategori" aria-describedby="r-kategori" required><option value="">Pilih kategori</option><option>Remaja</option><option>Mahasiswa</option><option>Pemuda</option><option>Muslimat</option><option>Dewan Ulama</option><option>Dewan Himpunan Penyokong PAS</option><option>PAS Kawasan</option><option>Pimpinan Negeri</option><option>Pimpinan Pusat</option></select><span class="ralat" id="r-kategori" role="alert"></span></div>
-          </div>
-          <h4>Bayar yuran RM15</h4>
+          <h4><span class="lk-no">Langkah 1</span> Maklumat peserta</h4>
+          <div id="senarai"></div>
+          <template id="tpl"><fieldset class="orang"><legend></legend><button type="button" class="buang">Buang</button>
+            <div class="medan"><label>Nama penuh</label><input data-n="nama" autocomplete="off" maxlength="100"><span class="ralat" role="alert"></span></div>
+            <div class="dua"><div class="medan"><label>No. kad pengenalan</label><input data-n="ic" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="12 digit tanpa sengkang"><span class="ralat" role="alert"></span></div><div class="medan"><label>No. telefon</label><input data-n="telefon" type="tel" autocomplete="off" maxlength="16"><span class="ralat" role="alert"></span></div></div>
+            <div class="dua"><div class="medan"><label>Emel</label><input data-n="emel" type="email" autocomplete="off" maxlength="120"><span class="ralat" role="alert"></span></div><div class="medan"><label>Kriteria peserta</label><select data-n="kriteria"><option value="">Pilih kriteria peserta</option><option>Pemuda/Muslimin</option><option>Pemudi/Muslimat</option><option>Mahasiswa/i (18-25 tahun)</option><option>Remaja (12-17 tahun)</option></select><span class="ralat" role="alert"></span></div></div>
+            <div class="dua"><div class="medan"><label>Negeri</label><select data-n="negeri"><option value="">Pilih negeri</option><option>Perlis</option><option>Kedah</option><option>Pulau Pinang</option><option>Perak</option><option>Selangor</option><option>Wilayah Persekutuan</option><option>Negeri Sembilan</option><option>Melaka</option><option>Johor</option><option>Pahang</option><option>Kelantan</option><option>Terengganu</option><option>Sabah</option><option>Sarawak</option></select><span class="ralat" role="alert"></span></div><div class="medan"><label>Jawatan</label><select data-n="jawatan"><option value="">Pilih jawatan</option><option>Pimpinan Pemuda (DPPM/DPPN/DPPK)</option><option>Pimpinan Pemudi (Ameerah/Nusaibah/Briged)</option><option>Pimpinan Mahasiswa/i (GAMIS, SISWAPAS)</option><option>Ahli Biasa</option><option>Ahli Remaja/Mahasiswa/i (JIS/JIK)</option></select><span class="ralat" role="alert"></span></div></div>
+          </fieldset></template>
+          <button type="button" class="tambah" id="tambah">+ Tambah peserta (isteri, anak atau rakan)</button>
+          <h4><span class="lk-no">Langkah 2</span> Pembayaran yuran</h4>
+          <div class="jumlah" aria-live="polite"><span>RM15 seorang × <b id="bil">1</b> peserta</span><b class="rm" id="rm">RM15.00</b></div>
           <div class="bayar">
             <div><img src="images/qr-duitnow-wadah-ilmu.png" width="607" height="700" alt="Kod QR DuitNow Pertubuhan Wadah Ilmu"><a class="pautan-qr" href="images/qr-duitnow-wadah-ilmu.png" download="QR-Bayaran-IT11.png">Simpan gambar QR</a></div>
             <dl class="akaun">
               <div><dt>Nombor akaun Maybank</dt><dd class="besar-no">562405682408</dd><button type="button" class="salin" id="salin">Salin nombor akaun</button></div>
               <div><dt>Nama akaun</dt><dd>Pertubuhan Wadah Ilmu</dd></div>
               <div><dt>Rujukan bayaran</dt><dd>IT11</dd></div>
-              <div><dt>Jumlah</dt><dd>RM15.00 seorang</dd></div>
+              <div><dt>Jumlah perlu dibayar</dt><dd id="rm2">RM15.00</dd></div>
             </dl>
           </div>
-          <div class="medan"><label for="f-resit">Resit bayaran</label><div class="fail"><b id="namaFail">Pilih gambar atau PDF resit</b><small>JPG, PNG atau PDF, maksimum 4MB</small><input type="file" id="f-resit" name="resit" accept="image/jpeg,image/png,application/pdf" aria-describedby="r-resit"></div><span class="ralat" id="r-resit" role="alert"></span></div>
-          <label class="setuju"><input type="checkbox" name="setuju"><span>Saya mengesahkan maklumat ini benar dan bersetuju maklumat saya digunakan oleh urusetia untuk urusan pendaftaran Ijtimak Tarbawi 11.0 sahaja.</span></label>
+          <div class="medan"><label for="f-resit">Muat naik resit bayaran</label><div class="fail"><b id="namaFail">Pilih gambar atau PDF resit</b><small>JPG, PNG atau PDF, maksimum 4MB</small><input type="file" id="f-resit" name="resit" accept="image/jpeg,image/png,application/pdf" aria-describedby="r-resit"></div><span class="ralat" id="r-resit" role="alert"></span></div>
+          <label class="setuju"><input type="checkbox" name="setuju"><span>Saya mengesahkan maklumat ini benar, dan semua peserta di atas (atau penjaga mereka) bersetuju maklumat ini digunakan oleh urusetia untuk urusan pendaftaran Ijtimak Tarbawi 11.0 sahaja.</span></label>
           <div class="perangkap" aria-hidden="true"><input name="laman" tabindex="-1" autocomplete="off"></div>
           <p class="ralat-am" id="ralatAm" role="alert"></p>
           <button class="btn btn-lime hantar" id="hantar" disabled>Hantar Pendaftaran</button>
         </form>
         <div class="siap" id="siap" tabindex="-1" hidden>
           <h4>Pendaftaran diterima</h4>
-          <div class="no-besar" id="noDaftar"></div>
-          <b id="namaDaftar"></b>
+          <ul class="keputusan" id="keputusan"></ul>
           <a class="btn btn-hijau" id="muatTurun">Muat turun resit</a>
-          <p id="tiadaPdf" hidden>Resit PDF belum dapat dijana. Pendaftaran anda tetap selamat, simpan nombor di atas.</p>
-          <p>Urusetia akan menyemak resit bank anda. Pada hari program, imbas QR di kaunter dan masukkan nombor IC.</p>
+          <p id="tiadaPdf" hidden>Resit PDF belum dapat dijana. Pendaftaran anda tetap selamat, simpan nombor pendaftaran di atas.</p>
+          <p>Urusetia akan menyemak resit bank anda. Pada hari program, imbas QR di kaunter dan masukkan nombor IC setiap peserta.</p>
           <a class="pautan-qr" href="semak.html">Semak status pendaftaran</a>
         </div>
       </div>
@@ -590,7 +589,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove(
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('nampak');io.unobserve(en.target)}}),{threshold:.12});
 document.querySelectorAll('.muncul').forEach(el=>io.observe(el));
 </script>
-<script src="config.js"></script>
-<script src="borang.js"></script>
+<script src="config.js?v=3"></script>
+<script src="borang.js?v=3"></script>
 </body>
 </html>

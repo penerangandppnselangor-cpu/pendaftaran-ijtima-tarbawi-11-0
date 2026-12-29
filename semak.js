@@ -18,7 +18,7 @@
     $('tajuk').textContent = !r.ada ? 'Belum berdaftar' : diambil ? 'Merchandise telah diambil' : sah ? 'Pendaftaran disahkan' : r.status;
     $('ket').textContent = !r.ada ? 'Nombor IC ini tiada dalam rekod. Sila daftar dan buat bayaran.' : diambil ? r.diambil
       : sah ? 'Tunjukkan paparan ini kepada urusetia' : r.status === 'Perlu pengesahan' ? 'Sila rujuk urusetia berkenaan resit bayaran.' : 'Urusetia sedang menyemak resit bayaran anda.';
-    $('butir').replaceChildren(...(r.ada ? [['No. pendaftaran', r.no], ['Nama', r.nama], ['No. IC', r.ic], ['Kategori', r.kategori], ['Tarikh daftar', r.tarikh]] : []).map(([a, b]) => {
+    $('butir').replaceChildren(...(r.ada ? [['No. pendaftaran', r.no], ['Nama', r.nama], ['No. IC', r.ic], ['Kriteria', r.kriteria], ['Negeri', r.negeri], ['Jawatan', r.jawatan], ['Tarikh daftar', r.tarikh]] : []).filter(x => x[1]).map(([a, b]) => {
       const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d;
     }));
     $('keBorang').hidden = r.ada; $('urusetia').hidden = !sah || !!diambil; $('urusetia').open = false; $('jam').hidden = !r.ada;

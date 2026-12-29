@@ -60,8 +60,9 @@ function sediakan() {
   DriveApp.getFolderById(TETAPAN.FOLDER_RESIT).getName();
   var p = PropertiesService.getScriptProperties();
   if (!p.getProperty('PIN_URUSETIA')) p.setProperty('PIN_URUSETIA', String(Math.floor(100000 + Math.random() * 900000)));
+  if (!p.getProperty('PIN_ADMIN')) p.setProperty('PIN_ADMIN', String(Math.floor(100000 + Math.random() * 900000)));
   // PIN boleh dilihat/ditukar di Project Settings > Script Properties
-  Logger.log('Siap. PIN urusetia ada di Project Settings > Script Properties.');
+  Logger.log('Siap. PIN urusetia dan PIN admin ada di Project Settings > Script Properties.');
 }
 
 /* ---------- Pintu masuk ---------- */
@@ -73,6 +74,7 @@ function doPost(e) {
     if (d.aksi === 'daftar') return json_(daftar_(d));
     if (d.aksi === 'semak') return json_(semak_(d));
     if (d.aksi === 'ambil') return json_(ambil_(d));
+    if (d.aksi === 'papan') return json_(papan_(d));
     return json_({ ok: false, ralat: 'Permintaan tidak sah.' });
   } catch (x) {
     if (x && x.mesra) return json_({ ok: false, ralat: x.mesra, kod: x.kod || '' });
@@ -192,6 +194,38 @@ function ambil_(d) {
     return papar_(s, r);
   } finally { kunci.releaseLock(); }
 }
+
+/* ---------- Dashboard admin (tanpa IC, telefon atau emel) ---------- */
+var KRITERIA_LAMA = { 'Pemuda': KRITERIA[0], 'Muslimat': KRITERIA[1], 'Mahasiswa': KRITERIA[2], 'Remaja': KRITERIA[3] };
+
+function papan_(d) {
+  var c = CacheService.getScriptCache(), gagal = Number(c.get('papan_gagal') || 0);
+  if (gagal >= 15) throw salah_('Terlalu banyak PIN salah. Cuba semula dalam 10 minit.');
+  var pin = PropertiesService.getScriptProperties().getProperty('PIN_ADMIN');
+  if (!pin || String(d.pin || '') !== pin) {
+    c.put('papan_gagal', String(gagal + 1), 600);
+    throw salah_('PIN admin salah.', 'PIN');
+  }
+  return ringkasan_();
+}
+function ringkasan_() {
+  var s = helaian_(), n = s.getLastRow() - 1, kira = {}, terkini = [];
+  (n > 0 ? s.getRange(2, 1, n, LAJUR.length).getDisplayValues() : []).forEach(function (v) {
+    var t = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})/.exec(v[K.TARIKH - 1]), nama = v[K.NAMA - 1].trim();
+    if (!v[0] || !t || /^(UJIAN|TEST)/i.test(nama)) return;        // rekod ujian tidak dikira
+    var ic = v[K.IC - 1].replace(/\D/g, ''), krit = v[K.KRIT - 1].trim(), kosong = 'Belum diisi';
+    var x = [t[3] + '-' + t[2] + '-' + t[1], v[K.NEGERI - 1].trim() || kosong, KRITERIA_LAMA[krit] || krit || kosong,
+      v[K.JAWATAN - 1].trim() || kosong, ic.length === 12 ? (Number(ic.slice(-1)) % 2 ? 'Lelaki' : 'Perempuan') : kosong,
+      v[K.STATUS - 1] || STATUS.PROSES];
+    var kunci = x.join('|');
+    if (!kira[kunci]) kira[kunci] = x.concat([0, 0]);
+    kira[kunci][6]++; kira[kunci][7] += Number(v[K.YURAN - 1].replace(/[^\d.]/g, '')) || 0;
+    terkini.push({ no: v[0], nama: nama.split(/\s+/).slice(0, 2).join(' '), negeri: x[1], status: x[5], masa: x[0] + ' ' + t[4], rm: Number(v[K.YURAN - 1].replace(/[^\d.]/g, '')) || 0 });
+  });
+  terkini.sort(function (a, b) { return a.masa < b.masa ? 1 : a.masa > b.masa ? -1 : a.no < b.no ? 1 : -1; });
+  return { ok: true, masa: Utilities.formatDate(new Date(), TETAPAN.ZON, 'yyyy-MM-dd HH:mm'), data: Object.keys(kira).map(function (k) { return kira[k]; }), terkini: terkini.slice(0, 15) };
+}
+function ujiPapan() { Logger.log(JSON.stringify(ringkasan_())); }
 
 function papar_(s, r) {
   var v = s.getRange(r, 1, 1, LAJUR.length).getDisplayValues()[0];

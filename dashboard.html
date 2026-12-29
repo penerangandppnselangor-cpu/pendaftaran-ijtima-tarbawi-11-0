@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#090b07">
+<title>Dashboard Pendaftaran IT11</title><link rel="icon" href="images/logo-it11-2027.png"><link rel="stylesheet" href="dashboard.css?v=1"></head><body>
+<main class="masuk" id="masuk"><form id="borangPin"><img src="images/logo-it11-2027.png" alt=""><h1>Dashboard IT11</h1><p>Untuk team admin sahaja</p>
+<label for="pin">PIN admin</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"><p class="ralat" id="ralat" role="alert"></p><button class="utama">Masuk</button></form></main>
+<div class="papan" id="papan" hidden>
+<header><img src="images/logo-it11-2027.png" alt=""><h1>Live Pendaftaran</h1><span class="live" id="live"><i></i><span id="liveTeks">Live</span></span><div class="kanan-h"><div class="jam"><b id="jam"></b><small id="hari"></small></div>
+<button id="segar" aria-label="Muat semula data" title="Muat semula"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><button id="penuh" aria-label="Skrin penuh" title="Skrin penuh"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="keluar" aria-label="Log keluar" title="Log keluar"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg></button></div></header>
+<div class="grid"><div class="kiri">
+<section class="hero"><div><h2>Jumlah peserta</h2><b class="besar" id="jPeserta">0</b></div><div><h2>Jumlah kutipan</h2><b class="besar"><small>RM</small><span id="jRM">0</span></b></div><span class="cip" id="cip"></span></section>
+<section class="petak" id="petak"></section>
+<section class="tapis"><div class="tab" role="tablist" id="tab"></div><div class="julat" id="julat" role="group" aria-label="Julat tarikh"></div></section>
+<section class="kad lebar"><div class="kepala"><h2 id="tTarikh"></h2><span id="nTarikh"></span></div><div class="legenda" id="legenda"></div><div class="carta" id="cTarikh"></div></section>
+<div class="dua"><section class="kad"><div class="kepala"><h2 id="tPai"></h2></div><div class="pai" id="cPai"></div></section><section class="kad"><div class="kepala"><h2 id="tBar"></h2><span>peserta</span></div><div class="bar" id="cBar"></div></section></div>
+<p class="nota" id="nota"></p>
+<details class="kad"><summary>Lihat jadual harian</summary><div class="skrol" id="jadual"></div></details>
+</div><aside class="kad sisi"><div class="kepala"><h2>Pendaftaran terkini</h2></div><ul id="terkini"></ul></aside></div></div>
+<div id="tip" role="status" hidden></div>
+<script src="config.js?v=3"></script><script src="dashboard.js?v=1"></script></body></html>

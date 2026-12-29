@@ -56,3 +56,4 @@
 .kad-poster .butiran{padding:14px 24px;font-size:14px}
 @media (max-width:640px){.butiran{padding:14px 18px;gap:14px;font-size:14px}}
 .kad:has(#hasil:not([hidden])) .kad-poster{display:none}
+@media (min-width:641px){.kad-imej{min-height:760px}}

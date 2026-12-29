@@ -47,3 +47,12 @@
 .keputusan b{display:block;font-size:34px;font-weight:900;color:var(--hijau);line-height:1.15}
 .keputusan.satu b{font-size:clamp(38px,10vw,56px)}
 @media (max-width:640px){.orang{padding:14px}}
+.poster-borang{display:block;width:100%;height:auto}
+.butiran{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;padding:18px 28px;background:var(--hijau);color:#fff;font-size:15px;line-height:1.45}
+.butiran dt{font-size:13px;color:var(--lime-terang);font-weight:600}
+.butiran dd{font-weight:700}
+.kad{overflow:hidden}
+.kad-poster{margin:-24px -24px 0}
+.kad-poster .butiran{padding:14px 24px;font-size:14px}
+@media (max-width:640px){.butiran{padding:14px 18px;gap:14px;font-size:14px}}
+.kad:has(#hasil:not([hidden])) .kad-poster{display:none}
